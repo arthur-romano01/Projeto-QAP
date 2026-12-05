@@ -51,7 +51,7 @@
 
 \vspace{8mm}
 \begin{resumo}
-Este trabalho estuda o Problema de Atribuição Quadrática (QAP), que consiste em alocar $n$ instalações a $n$ locais minimizando a soma dos produtos entre fluxos e distâncias. Duas formulações exatas, a quadrática de Koopmans-Beckmann e a linearização de Kaufman-Broeckx, são resolvidas com o Gurobi. Três metaheurísticas sobre permutações e a vizinhança de trocas de pares, GRASP, Simulated Annealing e Busca Tabu, são implementadas com avaliação incremental do custo. Os métodos são comparados em dez instâncias da QAPLIB, com 12 a 42 instalações, quanto ao desvio em relação ao ótimo conhecido e ao tempo de execução. Em 300\,s, o Gurobi provou o ótimo em apenas três instâncias, com $n \leq 19$; nas demais, o gap final ficou acima de 70\%. Nessas sete instâncias, o GRASP obteve desvio médio menor que o da melhor solução do Gurobi em menos de 1\,s, e nenhuma metaheurística foi melhor em todas as instâncias.
+Este trabalho compara métodos exatos e metaheurísticas para o Problema de Atribuição Quadrática (QAP) em dez instâncias da QAPLIB, com $n$ de 12 a 42. As formulações de Koopmans-Beckmann (quadrática) e de Kaufman-Broeckx (linearizada) são resolvidas com o Gurobi; GRASP, \textit{Simulated Annealing} e Busca Tabu recebem o mesmo orçamento de avaliações. Em 300\,s, o Gurobi provou o ótimo em apenas três instâncias, com $n \leq 19$; nas demais, o gap final ficou acima de 70\%. Nessas sete, o GRASP obteve, em menos de 1\,s, desvio médio menor que o da melhor solução do Gurobi. Nenhuma metaheurística foi a melhor em todas as instâncias.
 \end{resumo}
 
 \bigskip
@@ -65,7 +65,7 @@ Problema de Atribuição Quadrática. Programação Inteira Mista. Metaheurísti
 \vspace{8mm}
 
 \begin{abstract}
-This work studies the Quadratic Assignment Problem (QAP), which consists of assigning $n$ facilities to $n$ locations so as to minimize the sum of the products of flows and distances. Two exact formulations, the quadratic Koopmans-Beckmann model and the Kaufman-Broeckx linearization, are solved with Gurobi. Three metaheuristics based on permutations and the pairwise exchange neighborhood, GRASP, Simulated Annealing and Tabu Search, are implemented with incremental cost evaluation. The methods are compared on ten QAPLIB instances, with 12 to 42 facilities, regarding the deviation from the known optimum and the running time. Within 300\,s, Gurobi proved optimality for only three instances, with $n \leq 19$; for the others, the final gap exceeded 70\%. On these seven instances, GRASP reached a smaller mean deviation than the best Gurobi solution in less than 1\,s, and no metaheuristic was the best on all instances.
+This work compares exact methods and metaheuristics for the Quadratic Assignment Problem (QAP) on ten QAPLIB instances, with $n$ from 12 to 42. The Koopmans-Beckmann (quadratic) and Kaufman-Broeckx (linearized) formulations are solved with Gurobi; GRASP, Simulated Annealing and Tabu Search receive the same evaluation budget. Within 300\,s, Gurobi proved optimality for only three instances, with $n \leq 19$; for the others, the final gap exceeded 70\%. On these seven, GRASP reached, in less than 1\,s, a smaller mean deviation than the best Gurobi solution. No metaheuristic was the best on all instances.
 \end{abstract}
 
 \bigskip

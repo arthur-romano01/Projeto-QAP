@@ -2,7 +2,9 @@
 
 Esta seção apresenta as duas formulações exatas, resolvidas com o Gurobi~\citep{gurobi:25}, e, em seguida, as três metaheurísticas. Nas formulações, a variável binária $x_{ij}$ vale 1 se a instalação $i$ é atribuída ao local $j$, isto é, se $\pi(i)=j$ em~\eqref{eq:qap-perm}, e 0 caso contrário.
 
-\subsection{Formulação quadrática de Koopmans-Beckmann}\label{sec:kb-quad}
+\subsection{Formulações exatas}\label{sec:formulacoes}
+
+\subsubsection{Formulação quadrática de Koopmans-Beckmann}\label{sec:kb-quad}
 
 A formulação original de \citet{koopmans:57} escreve o custo de~\eqref{eq:qap-perm} como uma função quadrática das variáveis de atribuição:
 \begin{align}
@@ -13,7 +15,7 @@ A formulação original de \citet{koopmans:57} escreve o custo de~\eqref{eq:qap-
 \end{align}
 As restrições~\eqref{eq:atrib-inst} atribuem cada instalação a um único local, e as restrições~\eqref{eq:atrib-local} fazem cada local receber uma única instalação. O produto $x_{ij}x_{kl}$ vale 1 exatamente quando $i$ ocupa $j$ e $k$ ocupa $l$, e então o par contribui com $f_{ik}d_{jl}$ para o custo. O modelo tem $n^2$ variáveis binárias e $2n$ restrições lineares, e toda a dificuldade está no objetivo, cuja matriz de coeficientes é, em geral, indefinida. Por isso, a implementação define o parâmetro \texttt{NonConvex = 2}, que autoriza o Gurobi a tratar objetivos quadráticos não convexos, e resolve o modelo como um problema de programação quadrática inteira mista (MIQP).
 
-\subsection{Linearização de Kaufman-Broeckx}\label{sec:kaufman-broeckx}
+\subsubsection{Linearização de Kaufman-Broeckx}\label{sec:kaufman-broeckx}
 
 Uma alternativa é reescrever~\eqref{eq:kb-obj} como um modelo linear. A linearização de \citet{lawler:63} substitui cada produto $x_{ij}x_{kl}$ por uma variável própria e chega a $O(n^4)$ variáveis. A de \citet{kaufman:78} é mais compacta: para cada par $(i,j)$, introduz uma variável contínua $w_{ij} \geq 0$ que representa o custo das interações da instalação $i$ quando ela ocupa o local $j$. Com a constante
 \begin{equation}
