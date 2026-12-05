@@ -1,0 +1,36 @@
+benchmark/resumo.md x execucoes.csv: 30 linhas, 0 divergências
+README (metaheurísticas) x execucoes.csv: 30 células, 0 divergências
+gurobi/resumo.md (desvio, gap, melhor metaheurística): 0 divergências
+resultados_*.md (custo recalculado da alocação): 30 soluções, 0 divergências
+comparativo_geral.md x resultados_*.md: 0 divergências
+avaliações não usadas do orçamento (orcamento - avaliacoes), por algoritmo:
+        min  max
+modelo          
+grasp     0    0
+sa       30  260
+tabu      0    0
+
+Spearman entre dominância e δ médio (N=10):
+grasp: rho=0.709 p=0.0217
+sa: rho=0.600 p=0.0667
+tabu: rho=0.697 p=0.0251
+
+Friedman: chi2=1.800 p=0.4066; Iman-Davenport F=0.890 p=0.4279
+postos médios: {'grasp': 1.7, 'sa': 2.0, 'tabu': 2.3}
+       a     b  estatistica       p  vitorias_a  vitorias_b  p_holm
+0  grasp    sa         21.0  0.5566           6           4  1.0000
+1  grasp  tabu         13.0  0.1602           7           3  0.4805
+2     sa  tabu         22.0  0.6250           6           4  1.0000
+
+comparações por instância com p_holm < 0,05: 20 de 30
+  instancia melhor  significativo
+0    bur26a  grasp          False
+1    chr15a  grasp          False
+2     els19  grasp          False
+3     had18  grasp           True
+4    kra30a     sa          False
+5     nug12  grasp          False
+6     nug30   tabu          False
+7     rou20   tabu           True
+8     sko42     sa           True
+9    ste36a     sa           True

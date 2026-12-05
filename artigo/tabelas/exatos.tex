@@ -1,0 +1,45 @@
+\begin{table}[htbp]
+\centering
+\caption{Resultados do Gurobi para as duas formulações: melhor solução encontrada, desvio $\delta$ ao ótimo, limitante inferior, gap de otimalidade reportado pelo Gurobi e tempo de relógio.}
+\label{tab:exatos}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrlrrrrr}
+\toprule
+Instância & $n$ & Modelo & Solução & $\delta$ (\%) & Limitante & Gap (\%) & Tempo (s) \\
+\midrule
+\texttt{nug12} & 12 & MILP & 578 & 0,00 & 578 & 0,00 & 110,6 \\
+& & MIQP & 578 & 0,00 & 578 & 0,00 & 21,5 \\
+\addlinespace
+\texttt{chr15a} & 15 & MILP & 9\,896 & 0,00 & 9\,896 & 0,00 & $<$15$^{\dagger}$ \\
+& & MIQP & 9\,896 & 0,00 & 9\,896 & 0,00 & $<$15$^{\dagger}$ \\
+\addlinespace
+\texttt{had18} & 18 & MILP & 5\,400 & 0,78 & 613 & 88,65 & 300,0 \\
+& & MIQP & 5\,360 & 0,04 & 1\,270 & 76,31 & 300,0 \\
+\addlinespace
+\texttt{els19} & 19 & MILP & 17\,212\,548 & 0,00 & 14\,666\,080 & 14,79 & 300,0 \\
+& & MIQP & 17\,212\,548 & 0,00 & 17\,212\,548 & 0,00 & 6,3 \\
+\addlinespace
+\texttt{rou20} & 20 & MILP & 759\,108 & 4,63 & 70\,199 & 90,75 & 300,0 \\
+& & MIQP & 752\,988 & 3,79 & 59\,944 & 92,04 & 300,3 \\
+\addlinespace
+\texttt{bur26a} & 26 & MILP & 5\,438\,944 & 0,23 & 1\,036\,554 & 80,94 & 301,3 \\
+& & MIQP & 5\,437\,831 & 0,21 & 531\,137 & 90,23 & 300,0 \\
+\addlinespace
+\texttt{kra30a} & 30 & MILP & 93\,450 & 5,12 & 6\,405 & 93,15 & 301,0 \\
+& & MIQP & 93\,520 & 5,20 & 14\,450 & 84,55 & 300,3 \\
+\addlinespace
+\texttt{nug30} & 30 & MILP & 6\,242 & 1,93 & 119 & 98,09 & 300,0 \\
+& & MIQP & 6\,466 & 5,58 & 434 & 93,29 & 300,0 \\
+\addlinespace
+\texttt{ste36a} & 36 & MILP & 9\,946 & 4,41 & 744 & 92,52 & 300,0$^{*}$ \\
+& & MIQP & 9\,904 & 3,97 & 2\,990 & 69,81 & 300,0 \\
+\addlinespace
+\texttt{sko42} & 42 & MILP & 16\,654 & 5,33 & 0 & 100,00 & 300,0 \\
+& & MIQP & 16\,766 & 6,03 & 0 & 100,00 & 300,0$^{*}$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize Limite de tempo de 600\,s em \texttt{nug12} e de 300\,s nas demais. $^{\dagger}$Resolvida apenas em teste com limite de 15\,s; os dois modelos provaram o ótimo dentro desse limite. $^{*}$O processo ficou parado por cerca de 5\,h20 e o Gurobi registrou cerca de 19\,170\,s de relógio, mas o trabalho realizado (\emph{work units}) corresponde ao de uma execução normal de 300\,s.}
+\end{table}

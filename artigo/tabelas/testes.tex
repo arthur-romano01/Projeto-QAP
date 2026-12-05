@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Comparação par a par por instância: valor $p$ do teste de Mann--Whitney bilateral com correção de Holm (30 comparações) e efeito $\hat{A}_{12}$ de Vargha--Delaney sobre os desvios $\delta$ das 30 execuções.}
+\label{tab:testes}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{GRASP $\times$ SA} & \multicolumn{2}{c}{GRASP $\times$ BT} & \multicolumn{2}{c}{SA $\times$ BT} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Instância & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ \\
+\midrule
+\texttt{nug12} & \textbf{$<$0,001} & 0,85 & 0,058 & 0,64 & \textbf{0,039} & 0,30 \\
+\texttt{chr15a} & \textbf{0,002} & 0,79 & 0,976 & 0,55 & 0,259 & 0,35 \\
+\texttt{had18} & \textbf{$<$0,001} & 0,77 & \textbf{$<$0,001} & 0,74 & 0,976 & 0,55 \\
+\texttt{els19} & 0,058 & 0,69 & \textbf{$<$0,001} & 0,83 & \textbf{0,011} & 0,75 \\
+\texttt{rou20} & 0,058 & 0,71 & \textbf{$<$0,001} & 0,12 & \textbf{$<$0,001} & 0,14 \\
+\texttt{bur26a} & 0,976 & 0,57 & \textbf{$<$0,001} & 0,88 & \textbf{$<$0,001} & 0,84 \\
+\texttt{kra30a} & 0,259 & 0,34 & \textbf{$<$0,001} & 0,87 & \textbf{$<$0,001} & 0,91 \\
+\texttt{nug30} & \textbf{0,026} & 0,27 & \textbf{$<$0,001} & 0,13 & 0,259 & 0,35 \\
+\texttt{ste36a} & \textbf{$<$0,001} & 0,14 & \textbf{0,008} & 0,76 & \textbf{$<$0,001} & 0,92 \\
+\texttt{sko42} & \textbf{$<$0,001} & 0,04 & 0,259 & 0,36 & \textbf{0,006} & 0,77 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize $\hat{A}_{12}$ estima a probabilidade de o primeiro algoritmo do par obter $\delta$ menor que o segundo; valores acima de 0,5 favorecem o primeiro. Em negrito, $p<0{,}05$. Teste de Friedman sobre o $\delta$ médio por instância ($N=10$): $\chi^2_F=1{,}80$, $p=0{,}41$; postos médios GRASP 1,70, SA 2,00, BT 2,30. Wilcoxon pareado com Holm: GRASP$\times$SA: $p_{\text{Holm}}=1{,}00$; GRASP$\times$BT: $p_{\text{Holm}}=0{,}48$; SA$\times$BT: $p_{\text{Holm}}=1{,}00$.}
+\end{table}
