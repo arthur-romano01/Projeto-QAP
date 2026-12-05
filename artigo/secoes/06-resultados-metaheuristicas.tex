@@ -1,3 +1,39 @@
 \section{Resultados das metaheurísticas e comparação}\label{sec:res-meta}
 
-\pendente{desvio e tempo das metaheurísticas por instância e comparação com o método exato}
+A Tabela~\ref{tab:meta} resume as 30 execuções de cada metaheurística, e a Figura~\ref{fig:boxplot} mostra a distribuição dos desvios. As 900 execuções rodaram em 8 processos paralelos, e os tempos incluem essa concorrência.
+
+\IfFileExists{tabelas/metaheuristicas.tex}{\input{tabelas/metaheuristicas}}{}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figuras/boxplot_desvios.pdf}
+\caption{Distribuição do desvio $\delta$ nas 30 execuções de cada metaheurística, por instância.}
+\label{fig:boxplot}
+\end{figure}
+
+Considerando as 90 execuções de cada instância, alguma metaheurística atingiu o ótimo em oito das dez; as exceções são \texttt{nug30} e \texttt{ste36a}, com melhor desvio de 0,07\% e 0,23\%. Pelo desvio médio, o GRASP foi o melhor em cinco das seis instâncias com $n \leq 26$, e o SA em três das quatro maiores; a BT foi a melhor em \texttt{rou20} e \texttt{nug30}. As instâncias mais difíceis para os três métodos foram \texttt{chr15a} e \texttt{els19}, com desvio médio entre 3,50\% e 22,45\%. Nelas a BT foi a mais instável: em \texttt{els19}, o desvio padrão de $\delta$ chegou a 16,53 pontos percentuais.
+
+As diferenças foram avaliadas com testes não paramétricos, porque $\delta$ é limitado em zero, assimétrico e tem muitos empates. Em cada instância, cada par de algoritmos foi comparado pelo teste de Mann-Whitney bilateral, com correção de Holm sobre as 30 comparações (10 instâncias e 3 pares), e o tamanho do efeito foi medido pela estatística $\hat{A}_{12}$ de Vargha-Delaney (Tabela~\ref{tab:testes}). Das 30 comparações, 20 são significativas ao nível de 5\%. O melhor algoritmo supera os outros dois com significância em quatro instâncias: \texttt{had18} (GRASP), \texttt{rou20} (BT), \texttt{ste36a} e \texttt{sko42} (SA). No conjunto das instâncias, o teste de Friedman sobre o $\delta$ médio não rejeita a igualdade dos três algoritmos ($\chi^2_F=1{,}80$, $p=0{,}41$; postos médios GRASP 1,70, SA 2,00 e BT 2,30), e nenhum par difere no teste de Wilcoxon pareado com correção de Holm ($p \geq 0{,}48$). Com apenas dez instâncias, o poder desse teste é baixo. A conclusão possível é que nenhuma das três metaheurísticas é melhor em geral, e que o vencedor depende da instância.
+
+\IfFileExists{tabelas/testes.tex}{\input{tabelas/testes}}{}
+
+Os tempos médios ficaram abaixo de 0,1\,s na BT, de 1\,s no GRASP e de 10\,s no SA. Com o mesmo orçamento de avaliações, o SA levou de 68 a 172 vezes o tempo da BT. A diferença reflete a implementação descrita na Seção~\ref{sec:metaheuristicas}, com o laço do SA em Python puro e a avaliação mais barata da BT, e não mede a eficiência dos métodos. Por isso, a comparação acima vale para orçamento de avaliações; com orçamento de tempo, a BT faria muito mais iterações, e a ordem entre os métodos poderia mudar.
+
+\subsection{Comparação entre o método exato e as metaheurísticas}\label{sec:comparacao}
+
+A Tabela~\ref{tab:sintese} reúne, para cada instância, a melhor formulação no Gurobi e o desvio e o tempo médios das metaheurísticas, e a Figura~\ref{fig:tempos} compara os tempos.
+
+\IfFileExists{tabelas/sintese.tex}{\input{tabelas/sintese}}{}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figuras/tempos.pdf}
+\caption{Tempo de relógio em função de $n$, em escala logarítmica. Metaheurísticas: média de 30 execuções. Gurobi: um ponto por formulação; a linha tracejada marca o limite de 300\,s.}
+\label{fig:tempos}
+\end{figure}
+
+Nas sete instâncias em que o Gurobi não provou o ótimo, o desvio médio do GRASP em 30 execuções foi menor que o desvio da melhor solução do Gurobi em todas. Em \texttt{sko42}, por exemplo, foi de 1,32\% contra 5,33\%, e em \texttt{rou20}, de 1,00\% contra 3,79\%; a menor margem foi em \texttt{ste36a}, com 3,91\% contra 3,97\%. O GRASP levou em média no máximo 0,918\,s, contra os 300\,s do Gurobi. O resultado não depende de escolher a melhor metaheurística a cada instância, e a diferença de implementação entre SA e BT não o altera, pois todas as metaheurísticas terminaram em menos de 10\,s.
+
+Nas três instâncias resolvidas, a situação se inverte em parte. O Gurobi provou o ótimo, e as metaheurísticas nem sempre o atingiram: em \texttt{chr15a} e \texttt{els19}, o desvio médio ficou entre 3,50\% e 22,45\%, enquanto o MIQP resolveu \texttt{els19} em 6,3\,s. Em \texttt{nug12}, o GRASP atingiu o ótimo em 29 das 30 execuções, em menos de 0,5\,s, mas só o Gurobi certifica que a solução é ótima.
+
+A diferença entre as abordagens, portanto, não é só de qualidade e tempo. O Gurobi entrega um limitante, e com ele uma garantia, que nas instâncias maiores é fraca demais para ter uso prático. As metaheurísticas entregam soluções melhores em menos tempo, mas sem garantia; neste trabalho, a qualidade delas só pôde ser medida porque o ótimo de cada instância já era conhecido \citep{burkard:97,fujii:21}.
