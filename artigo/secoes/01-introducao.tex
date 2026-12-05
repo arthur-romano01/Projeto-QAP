@@ -1,0 +1,16 @@
+\section{Introdução}\label{sec:introducao}
+
+O Problema de Atribuição Quadrática (\textit{Quadratic Assignment Problem}, QAP) foi proposto por \citet{koopmans:57} para modelar a localização de atividades econômicas interdependentes. Dados $n$ instalações e $n$ locais, conhecem-se o fluxo $f_{ik}$ entre cada par de instalações $i$ e $k$ e a distância $d_{jl}$ entre cada par de locais $j$ e $l$. O problema consiste em atribuir cada instalação a exatamente um local, e cada local a exatamente uma instalação, de modo a minimizar a soma dos produtos entre fluxos e distâncias. Representando a atribuição por uma permutação $\pi$ do conjunto $N=\{1,\dots,n\}$, em que $\pi(i)$ é o local ocupado pela instalação $i$, o QAP é escrito como
+\begin{equation}
+\min_{\pi \in \Pi_n} \; \sum_{i \in N} \sum_{k \in N} f_{ik}\, d_{\pi(i)\pi(k)},
+\label{eq:qap-perm}
+\end{equation}
+em que $\Pi_n$ é o conjunto das $n!$ permutações de $N$.
+
+Além do projeto de leiautes industriais, o modelo aparece no planejamento de hospitais \citep{elshafei:77,TODO-krarup:78}, no projeto de teclados \citep{TODO-burkard:77} e no posicionamento de componentes eletrônicos \citep{TODO-steinberg:61}; \citet{loiola:07} reúnem aplicações, formulações e métodos de solução. O QAP é NP-difícil e, a menos que P = NP, não existe algoritmo polinomial que garanta uma solução $\varepsilon$-aproximada para nenhum $\varepsilon$ fixo \citep{sahni:76}. Na prática, instâncias com $n=30$ já desafiam os métodos exatos: a instância \texttt{nug30}, proposta por \citet{nugent:68}, só teve a otimalidade provada mais de três décadas depois, com uma busca em árvore distribuída em uma grade computacional \citep{anstreicher:02}.
+
+Esse cenário motiva duas abordagens complementares. A primeira resolve uma formulação de programação matemática com um resolvedor de propósito geral, que fornece, além de soluções, limitantes inferiores e, quando o tempo permite, a prova de otimalidade. A segunda recorre a metaheurísticas, que buscam boas soluções em pouco tempo, sem garantia de qualidade, como o \textit{Simulated Annealing} \citep{kirkpatrick:83}, o GRASP \citep{feo:95} e a Busca Tabu \citep{glover:89}.
+
+Este trabalho compara as duas abordagens em dez instâncias da QAPLIB \citep{burkard:97}, com $n$ entre 12 e 42. Do lado exato, resolvem-se com o Gurobi a formulação quadrática de \citet{koopmans:57} e a linearização de \citet{kaufman:78}. Do lado aproximado, implementam-se GRASP, \textit{Simulated Annealing} e Busca Tabu sobre a mesma representação por permutações e a mesma vizinhança de trocas de pares, com avaliação incremental do custo \citep{taillard:91}. Os métodos são comparados, em cada instância, pelo desvio da melhor solução encontrada em relação ao ótimo conhecido e pelo tempo de execução.
+
+O restante do texto está organizado da seguinte forma. A Seção~\ref{sec:revisao} revisa a literatura. A Seção~\ref{sec:dados} descreve as instâncias. A Seção~\ref{sec:proposta} apresenta as formulações exatas e as metaheurísticas. As Seções~\ref{sec:res-exato} e~\ref{sec:res-meta} relatam os resultados do método exato e das metaheurísticas, com a comparação entre eles. A Seção~\ref{sec:conclusao} conclui o trabalho.

@@ -1,0 +1,93 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{sbpo-template}
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[square]{natbib}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\includegraphics[scale=0.32]{sbpo2025-header-logo.png}}
+\renewcommand{\headruleskip}{-1mm}
+\setlength\headheight{86pt}
+\addtolength{\textheight}{-86pt}
+\setlength{\headsep}{5mm}
+\setlength{\footskip}{4.08003pt}
+
+\newcommand{\pendente}[1]{\textbf{[PENDENTE: #1]}}
+
+\begin{document}
+
+\title{MÉTODOS EXATOS E METAHEURÍSTICAS PARA O PROBLEMA DE ATRIBUIÇÃO QUADRÁTICA: UMA COMPARAÇÃO EM INSTÂNCIAS DA QAPLIB}
+
+\maketitle
+\thispagestyle{fancy}
+
+\author{
+\name{AUTOR 1}
+\institute{Universidade Federal de São Paulo (UNIFESP)}
+\iaddress{ENDEREÇO DA INSTITUIÇÃO}
+\email{EMAIL DO AUTOR 1}
+}
+
+\author{
+\name{AUTOR 2}
+\institute{Universidade Federal de São Paulo (UNIFESP)}
+\iaddress{ENDEREÇO DA INSTITUIÇÃO}
+\email{EMAIL DO AUTOR 2}
+}
+
+\author{
+\name{AUTOR 3}
+\institute{Universidade Federal de São Paulo (UNIFESP)}
+\iaddress{ENDEREÇO DA INSTITUIÇÃO}
+\email{EMAIL DO AUTOR 3}
+}
+
+\vspace{8mm}
+\begin{resumo}
+Este trabalho estuda o Problema de Atribuição Quadrática (QAP), que consiste em alocar $n$ instalações a $n$ locais minimizando a soma dos produtos entre fluxos e distâncias. Duas formulações exatas, a quadrática de Koopmans-Beckmann e a linearização de Kaufman-Broeckx, são resolvidas com o Gurobi. Três metaheurísticas sobre permutações e a vizinhança de trocas de pares, GRASP, Simulated Annealing e Busca Tabu, são implementadas com avaliação incremental do custo. Os métodos são comparados em dez instâncias da QAPLIB, com 12 a 42 instalações, quanto ao desvio em relação ao ótimo conhecido e ao tempo de execução. \pendente{principais resultados e conclusão}
+\end{resumo}
+
+\bigskip
+\begin{palchaves}
+Problema de Atribuição Quadrática. Programação Inteira Mista. Metaheurísticas.
+
+\bigskip
+\noindent{Tópicos: \pendente{tópicos do SBPO em ordem de prioridade}}
+\end{palchaves}
+
+\vspace{8mm}
+
+\begin{abstract}
+This work studies the Quadratic Assignment Problem (QAP), which consists of assigning $n$ facilities to $n$ locations so as to minimize the sum of the products of flows and distances. Two exact formulations, the quadratic Koopmans-Beckmann model and the Kaufman-Broeckx linearization, are solved with Gurobi. Three metaheuristics based on permutations and the pairwise exchange neighborhood, GRASP, Simulated Annealing and Tabu Search, are implemented with incremental cost evaluation. The methods are compared on ten QAPLIB instances, with 12 to 42 facilities, regarding the deviation from the known optimum and the running time. \pendente{main results and conclusion}
+\end{abstract}
+
+\bigskip
+\begin{keywords}
+Quadratic Assignment Problem. Mixed Integer Programming. Metaheuristics.
+
+\bigskip
+\noindent{Paper topics: \pendente{SBPO topics in order of priority}}
+\end{keywords}
+
+\newpage
+\input{secoes/01-introducao}
+\input{secoes/02-revisao}
+\input{secoes/03-dados}
+\input{secoes/04a-formulacoes}
+\input{secoes/04b-metaheuristicas}
+\input{secoes/05-resultados-exato}
+\input{secoes/06-resultados-metaheuristicas}
+\input{secoes/07-conclusao}
+
+~\\
+\bibliographystyle{sbpo}
+\bibliography{refs}
+
+\end{document}
