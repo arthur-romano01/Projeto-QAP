@@ -208,8 +208,8 @@ def tabela_sintese(exatos, resumo):
         notas=[
             "Gap: gap de otimalidade do Gurobi ao fim do limite de tempo (0 indica ótimo provado).",
             "Em negrito, o menor $\\delta$ médio entre as metaheurísticas.",
-            "$^{*}$Ver nota da Tabela~\\ref{tab:exatos}.",
-        ],
+        ]
+        + (["$^{*}$Ver nota da Tabela~\\ref{tab:exatos}."] if any("$^{*}$" in linha for linha in corpo) else []),
         fonte="\\footnotesize",
         espaco="3pt",
     )
