@@ -32,8 +32,8 @@ Instância & $n$ & Modelo & Solução & $\delta$ (\%) & Limitante & Gap (\%) & T
 \texttt{nug30} & 30 & MILP & 6\,242 & 1,93 & 119 & 98,09 & 300,0 \\
 & & MIQP & 6\,466 & 5,58 & 434 & 93,29 & 300,0 \\
 \addlinespace
-\texttt{ste36a} & 36 & MILP & 9\,946 & 4,41 & 744 & 92,52 & 300,0$^{*}$ \\
-& & MIQP & 9\,904 & 3,97 & 2\,990 & 69,81 & 300,0 \\
+\texttt{ste36a} & 36 & MILP & 9\,954 & 4,49 & 744 & 92,53 & 300,0 \\
+& & MIQP & 9\,904 & 3,97 & 2\,896 & 70,76 & 300,0 \\
 \addlinespace
 \texttt{sko42} & 42 & MILP & 16\,654 & 5,33 & 0 & 100,00 & 300,0 \\
 & & MIQP & 16\,766 & 6,03 & 0 & 100,00 & 300,0$^{*}$ \\
@@ -41,5 +41,5 @@ Instância & $n$ & Modelo & Solução & $\delta$ (\%) & Limitante & Gap (\%) & T
 \end{tabular}
 
 \smallskip
-\parbox{\linewidth}{\footnotesize Limite de tempo de 600\,s em \texttt{nug12} e de 300\,s nas demais. $^{\dagger}$Resolvida apenas em teste com limite de 15\,s; os dois modelos provaram o ótimo dentro desse limite. $^{*}$O processo ficou parado por cerca de 5\,h20 e o Gurobi registrou cerca de 19\,170\,s de relógio, mas o trabalho realizado (\emph{work units}) corresponde ao de uma execução normal de 300\,s.}
+\parbox{\linewidth}{\footnotesize Limite de tempo de 600\,s em \texttt{nug12} e de 300\,s nas demais. $^{\dagger}$Resolvida apenas em teste com limite de 15\,s; os dois modelos provaram o ótimo dentro desse limite. $^{*}$Execução a refazer: o processo ficou parado e o relógio registrou cerca de 19\,165\,s, mas o trabalho realizado (\emph{work units}) equivale ao de uma execução normal de 300\,s.}
 \end{table}

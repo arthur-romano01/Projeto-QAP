@@ -4,16 +4,16 @@ from dados import ALGORITMOS, ROTULOS, ROTULOS_MODELO, TABELAS
 from estatistica import PARES
 
 CITACOES = {
-    "nug12": "nugent1968",
-    "chr15a": "christofides1989",
-    "had18": "hadley1992",
-    "els19": "elshafei1977",
-    "rou20": "roucairol1987",
-    "bur26a": "burkard1977",
-    "nug30": "nugent1968",
-    "kra30a": "krarup1978",
-    "ste36a": "steinberg1961",
-    "sko42": "skorinkapov1990",
+    "nug12": "nugent:68",
+    "chr15a": "christofides:89",
+    "had18": "hadley:92",
+    "els19": "elshafei:77",
+    "rou20": "roucairol:87",
+    "bur26a": "burkard:77",
+    "nug30": "nugent:68",
+    "kra30a": "krarup:78",
+    "ste36a": "steinberg:61",
+    "sko42": "skorinkapov:90",
 }
 
 
@@ -112,8 +112,8 @@ def tabela_exatos(exatos):
         notas=[
             "Limite de tempo de 600\\,s em \\texttt{nug12} e de 300\\,s nas demais.",
             "$^{\\dagger}$Resolvida apenas em teste com limite de 15\\,s; os dois modelos provaram o ótimo dentro desse limite.",
-            "$^{*}$O processo ficou parado por cerca de 5\\,h20 e o Gurobi registrou cerca de 19\\,170\\,s de relógio,",
-            "mas o trabalho realizado (\\emph{work units}) corresponde ao de uma execução normal de 300\\,s.",
+            "$^{*}$Execução a refazer: o processo ficou parado e o relógio registrou cerca de 19\\,165\\,s,",
+            "mas o trabalho realizado (\\emph{work units}) equivale ao de uma execução normal de 300\\,s.",
         ],
     )
 

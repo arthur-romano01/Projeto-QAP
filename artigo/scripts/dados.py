@@ -77,9 +77,9 @@ def gurobi():
     linhas = []
     for bruta in texto.splitlines():
         partes = [parte.strip() for parte in bruta.strip().strip("|").split("|")]
-        if len(partes) != 10 or not partes[0].startswith("`"):
+        if len(partes) != 11 or not partes[0].startswith("`"):
             continue
-        instancia, n, otimo, modelo, solucao, desvio, limitante, gap, tempo, melhor_meta = partes
+        instancia, n, otimo, modelo, solucao, desvio, limitante, gap, tempo, work_units, melhor_meta = partes
         linhas.append(
             {
                 "instancia": instancia.strip("`"),
@@ -92,6 +92,7 @@ def gurobi():
                 "gap": float(gap),
                 "tempo": _numero(tempo),
                 "tempo_suspeito": "(*)" in tempo,
+                "work_units": float(work_units),
                 "melhor_meta_md": int(melhor_meta),
                 "fonte": "resumo",
             }
@@ -110,6 +111,7 @@ def gurobi():
             "gap": 0.0,
             "tempo": TEMPO_CHR15A,
             "tempo_suspeito": False,
+            "work_units": np.nan,
             "melhor_meta_md": np.nan,
             "fonte": "nota",
         }
