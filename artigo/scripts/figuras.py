@@ -55,7 +55,7 @@ def virgula(eixo):
 
 
 def boxplot_desvios(execucoes, ordem):
-    figura, eixos = plt.subplots(2, 5, figsize=(LARGURA, 3.5))
+    figura, eixos = plt.subplots(2, 5, figsize=(LARGURA, 2.9))
     for eixo, (instancia, n) in zip(eixos.flat, ordem):
         dados = [
             execucoes.query("instancia == @instancia and modelo == @a")["gap_pct"].to_numpy() for a in ALGORITMOS
@@ -91,7 +91,7 @@ def boxplot_desvios(execucoes, ordem):
 def gap_gurobi(exatos):
     ordem = exatos.drop_duplicates("instancia")[["instancia", "n"]].to_numpy()
     posicoes = {instancia: i for i, (instancia, _) in enumerate(ordem)}
-    figura, eixo = plt.subplots(figsize=(LARGURA, 2.3))
+    figura, eixo = plt.subplots(figsize=(LARGURA, 1.9))
     deslocamento = {"milp": -0.12, "miqp": 0.12}
     preenchimento = {"milp": "0.25", "miqp": "white"}
     for modelo in ["milp", "miqp"]:
@@ -120,7 +120,7 @@ def gap_gurobi(exatos):
 
 
 def tempos(exatos, resumo):
-    figura, eixo = plt.subplots(figsize=(LARGURA, 3.0))
+    figura, eixo = plt.subplots(figsize=(LARGURA, 2.4))
     for algoritmo in ALGORITMOS:
         parte = resumo.query("modelo == @algoritmo").groupby("n")["tempo"].mean()
         eixo.plot(

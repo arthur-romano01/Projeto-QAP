@@ -91,7 +91,7 @@ def tabela_exatos(exatos):
     corpo = []
     for posicao, (instancia, grupo) in enumerate(exatos.groupby("instancia", sort=False)):
         if posicao:
-            corpo.append("\\addlinespace")
+            corpo.append("\\addlinespace[1pt]")
         for indice, l in enumerate(grupo.itertuples()):
             nome = f"{instancia_tt(instancia)} & {l.n}" if indice == 0 else "&"
             if l.fonte == "nota":
@@ -123,7 +123,7 @@ def tabela_metaheuristicas(resumo, vencedores):
     corpo = []
     for posicao, (instancia, grupo) in enumerate(resumo.groupby("instancia", sort=False)):
         if posicao:
-            corpo.append("\\addlinespace")
+            corpo.append("\\addlinespace[1pt]")
         melhor = destaque.loc[instancia, "melhor"]
         marca = "$^{\\ddagger}$" if destaque.loc[instancia, "significativo"] else ""
         for indice, l in enumerate(grupo.set_index("modelo").loc[ALGORITMOS].reset_index().itertuples()):
