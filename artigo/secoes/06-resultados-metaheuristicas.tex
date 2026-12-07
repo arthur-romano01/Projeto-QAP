@@ -26,12 +26,12 @@ Os tempos médios ficaram abaixo de 0,1\,s na BT, de 1\,s no GRASP e de 10\,s no
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figuras/tempos.pdf}
-\caption{Tempo de relógio em função de $n$, em escala logarítmica. Metaheurísticas: média de 30 execuções. Gurobi: um ponto por formulação; a linha tracejada marca o limite de 300\,s.}
+\caption{Tempo de relógio em função de $n$, em escala logarítmica. Metaheurísticas: média de 30 execuções. Gurobi: um ponto por formulação; a linha tracejada marca o limite de 600\,s.}
 \label{fig:tempos}
 \end{figure}
 
-A Tabela~\ref{tab:sintese} e a Figura~\ref{fig:tempos} comparam o Gurobi e as metaheurísticas. Nas sete instâncias em que o Gurobi não provou o ótimo, o desvio médio do GRASP em 30 execuções foi menor que o desvio da melhor solução do Gurobi em todas. Em \texttt{sko42}, por exemplo, foi de 1,32\% contra 5,33\%, e em \texttt{rou20}, de 1,00\% contra 3,79\%; a menor margem foi em \texttt{ste36a}, com 3,91\% contra 3,97\%. O GRASP levou em média no máximo 0,918\,s, contra os 600\,s do Gurobi. O resultado não depende de escolher a melhor metaheurística a cada instância, e a diferença de implementação entre SA e BT não o altera, pois todas as metaheurísticas terminaram em menos de 10\,s.
+A Tabela~\ref{tab:sintese} e a Figura~\ref{fig:tempos} comparam o Gurobi e as metaheurísticas. Nas sete instâncias em que o Gurobi não provou o ótimo, a melhor metaheurística teve desvio médio em 30 execuções menor que o desvio da melhor solução do Gurobi em seis. Só o GRASP já foi melhor em cinco: em \texttt{sko42}, por exemplo, teve 1,32\% contra 4,20\%, e em \texttt{rou20}, 1,00\% contra 3,47\%. Em \texttt{ste36a}, o MIQP chegou a 3,07\%, abaixo do GRASP (3,91\%), mas acima do SA (1,83\%). Em \texttt{had18}, o MIQP encontrou o ótimo, que o GRASP atingiu em 29 das 30 execuções. O GRASP levou em média no máximo 0,918\,s, contra os 600\,s do Gurobi, e a diferença de implementação entre SA e BT não altera a comparação, pois todas as metaheurísticas terminaram em menos de 10\,s.
 
-Nas três instâncias resolvidas, a situação se inverte em parte, pois o Gurobi provou o ótimo e as metaheurísticas nem sempre o atingiram. Em \texttt{chr15a} e \texttt{els19}, o desvio médio foi de ao menos 3,50\%, enquanto o MIQP resolveu \texttt{els19} em 6,3\,s. Em \texttt{nug12}, o GRASP quase sempre atingiu o ótimo, mas só o Gurobi o certifica.
+Nas três instâncias resolvidas, a situação se inverte em parte, pois o Gurobi provou o ótimo e as metaheurísticas nem sempre o atingiram. Em \texttt{chr15a} e \texttt{els19}, o desvio médio foi de ao menos 3,50\%, enquanto o MIQP resolveu as duas em menos de 10\,s. Em \texttt{nug12}, o GRASP quase sempre atingiu o ótimo, mas só o Gurobi o certifica.
 
 Além da solução, o Gurobi fornece um limitante, que nas instâncias maiores é fraco demais para ter uso prático. As metaheurísticas obtêm soluções melhores em menos tempo, mas não garantem sua qualidade, que só pôde ser medida porque o ótimo de cada instância já era conhecido \citep{burkard:97,fujii:21}.
