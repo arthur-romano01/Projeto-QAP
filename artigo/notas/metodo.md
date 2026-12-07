@@ -77,9 +77,7 @@ Referências no formato `arquivo:linha`, relativas à raiz do repositório. Iten
 ### Parâmetros do Gurobi
 
 - O código só define `TimeLimit` (`main.py:30-31`, `qap_quadratic.py:30-31`) e, no MIQP, `NonConvex = 2`. Todo o resto fica no padrão do Gurobi (tolerância de gap, número de threads, presolve).
-- Execução registrada em `results/gurobi/resumo.md`: Gurobi 14.0.0, licença WLS acadêmica; `nug12` com limite de 600 s, um modelo por vez, 12 threads; demais com 300 s, os dois modelos em paralelo "dividindo 12 threads".
-- **Pergunta:** o parâmetro `Threads` foi definido fora do código (`gurobi.env`, variável de ambiente)? Pelo código, cada processo usa o padrão do Gurobi (todos os núcleos lógicos), então dois em paralelo disputam os mesmos 12 threads em vez de dividi-los.
-- **Pergunta:** `chr15a` só foi rodada num teste de 15 s. Vale rodar no mesmo protocolo das outras?
+- O artigo usa `results/gurobi-600/resumo.md`: Gurobi 14.0.0, licença WLS acadêmica; limite de 600 s em todas as instâncias, um modelo por vez, 12 threads (padrão do Gurobi), com o desktop em uso. A rodada de 300 s (`results/gurobi/resumo.md`) não entra mais no artigo.
 
 ## Hardware e versões
 
@@ -103,7 +101,7 @@ artigo/scripts/.venv/bin/pip install -r artigo/scripts/requirements.txt
 artigo/scripts/.venv/bin/python artigo/scripts/gerar.py
 ```
 
-Lê `results/benchmark/execucoes.csv`, `results/gurobi/resumo.md`, `results/resultados_*.md`, `results/comparativo_geral.md`, `README.md` e `data/instances/`. Escreve `artigo/tabelas/*.tex`, `artigo/tabelas/dados/*.csv`, `artigo/tabelas/dados/conferencia.txt` e `artigo/figuras/*.pdf`. A linha de `chr15a` dos exatos não está no `resumo.md` como tabela; vem da nota "ótimo provado em menos de 15 s pelos dois modelos" e está fixada em `artigo/scripts/dados.py` (`TEMPO_CHR15A`).
+Lê `results/benchmark/execucoes.csv`, `results/gurobi-600/resumo.md`, `results/resultados_*.md`, `results/comparativo_geral.md`, `README.md` e `data/instances/`. Escreve `artigo/tabelas/*.tex`, `artigo/tabelas/dados/*.csv`, `artigo/tabelas/dados/conferencia.txt` e `artigo/figuras/*.pdf`.
 
 ## Referências sugeridas para a estatística
 
