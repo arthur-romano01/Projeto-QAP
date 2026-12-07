@@ -1,6 +1,6 @@
 benchmark/resumo.md x execucoes.csv: 30 linhas, 0 divergências
 README (metaheurísticas) x execucoes.csv: 30 células, 0 divergências
-gurobi/resumo.md (desvio, gap, melhor metaheurística): 0 divergências
+gurobi-600/resumo.md (desvio, gap, melhor metaheurística): 0 divergências
 resultados_*.md (custo recalculado da alocação): 30 soluções, 0 divergências
 comparativo_geral.md x resultados_*.md: 0 divergências
 avaliações não usadas do orçamento (orcamento - avaliacoes), por algoritmo:

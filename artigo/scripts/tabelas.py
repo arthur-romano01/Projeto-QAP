@@ -94,10 +94,7 @@ def tabela_exatos(exatos):
             corpo.append("\\addlinespace[1pt]")
         for indice, l in enumerate(grupo.itertuples()):
             nome = f"{instancia_tt(instancia)} & {l.n}" if indice == 0 else "&"
-            if l.fonte == "nota":
-                tempo = "$<$15$^{\\dagger}$"
-            else:
-                tempo = decimal(l.tempo, 1) + ("$^{*}$" if l.tempo_suspeito else "")
+            tempo = decimal(l.tempo, 1)
             corpo.append(
                 f"{nome} & {ROTULOS_MODELO[l.modelo]} & {inteiro(l.solucao)} & {decimal(l.desvio)} & "
                 f"{inteiro(l.limitante)} & {decimal(l.gap)} & {tempo} \\\\"
@@ -109,12 +106,7 @@ def tabela_exatos(exatos):
         "lrlrrrrr",
         ["Instância & $n$ & Modelo & Solução & $\\delta$ (\\%) & Limitante & Gap (\\%) & Tempo (s) \\\\"],
         corpo,
-        notas=[
-            "Limite de tempo de 600\\,s em \\texttt{nug12} e de 300\\,s nas demais.",
-            "$^{\\dagger}$Resolvida apenas em teste com limite de 15\\,s; os dois modelos provaram o ótimo dentro desse limite.",
-            "$^{*}$Execução a refazer: o processo ficou parado e o relógio registrou cerca de 19\\,165\\,s,",
-            "mas o trabalho realizado (\\emph{work units}) equivale ao de uma execução normal de 300\\,s.",
-        ],
+        notas=["Limite de tempo de 600\\,s por modelo em todas as instâncias."],
     )
 
 
@@ -170,10 +162,7 @@ def tabela_sintese(exatos, resumo):
     corpo = []
     for instancia, grupo in exatos.groupby("instancia", sort=False):
         exato, rotulo = escolher_exato(grupo)
-        if exato["fonte"] == "nota":
-            tempo_exato = "$<$15"
-        else:
-            tempo_exato = decimal(exato["tempo"], 1) + ("$^{*}$" if exato["tempo_suspeito"] else "")
+        tempo_exato = decimal(exato["tempo"], 1)
         desvios = pivo_desvio.loc[instancia, ALGORITMOS]
         menor = desvios.min()
         celulas_desvio = [negrito(decimal(v), v == menor) for v in desvios]
@@ -208,8 +197,7 @@ def tabela_sintese(exatos, resumo):
         notas=[
             "Gap: gap de otimalidade do Gurobi ao fim do limite de tempo (0 indica ótimo provado).",
             "Em negrito, o menor $\\delta$ médio entre as metaheurísticas.",
-        ]
-        + (["$^{*}$Ver nota da Tabela~\\ref{tab:exatos}."] if any("$^{*}$" in linha for linha in corpo) else []),
+        ],
         fonte="\\footnotesize",
         espaco="3pt",
     )

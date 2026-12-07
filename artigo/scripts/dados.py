@@ -29,9 +29,6 @@ ORIGENS = {
     "sko42": "Skorin-Kapov (1990)",
 }
 
-TEMPO_CHR15A = 15.0
-
-
 def ler_matrizes(nome):
     valores = list(map(int, (INSTANCIAS / f"{nome}.dat").read_text().split()))
     n = valores[0]
@@ -68,18 +65,14 @@ def instancias():
     return pd.DataFrame(linhas).sort_values(["n", "instancia"]).reset_index(drop=True)
 
 
-def _numero(texto):
-    return float(texto.replace("(*)", "").strip())
-
-
 def gurobi():
-    texto = (RESULTADOS / "gurobi" / "resumo.md").read_text(encoding="utf-8")
+    texto = (RESULTADOS / "gurobi-600" / "resumo.md").read_text(encoding="utf-8")
     linhas = []
     for bruta in texto.splitlines():
         partes = [parte.strip() for parte in bruta.strip().strip("|").split("|")]
-        if len(partes) != 11 or not partes[0].startswith("`"):
+        if len(partes) != 10 or not partes[0].startswith("`"):
             continue
-        instancia, n, otimo, modelo, solucao, desvio, limitante, gap, tempo, work_units, melhor_meta = partes
+        instancia, n, otimo, modelo, solucao, desvio, limitante, gap, tempo, melhor_meta = partes
         linhas.append(
             {
                 "instancia": instancia.strip("`"),
@@ -90,34 +83,11 @@ def gurobi():
                 "desvio": float(desvio),
                 "limitante": int(limitante),
                 "gap": float(gap),
-                "tempo": _numero(tempo),
-                "tempo_suspeito": "(*)" in tempo,
-                "work_units": float(work_units),
+                "tempo": float(tempo),
                 "melhor_meta_md": int(melhor_meta),
-                "fonte": "resumo",
             }
         )
     tabela = pd.DataFrame(linhas)
-    otimo_chr = int(execucoes().query("instancia == 'chr15a'")["otimo"].iloc[0])
-    extras = [
-        {
-            "instancia": "chr15a",
-            "n": 15,
-            "otimo": otimo_chr,
-            "modelo": modelo,
-            "solucao": otimo_chr,
-            "desvio": 0.0,
-            "limitante": otimo_chr,
-            "gap": 0.0,
-            "tempo": TEMPO_CHR15A,
-            "tempo_suspeito": False,
-            "work_units": np.nan,
-            "melhor_meta_md": np.nan,
-            "fonte": "nota",
-        }
-        for modelo in MODELOS.values()
-    ]
-    tabela = pd.concat([tabela, pd.DataFrame(extras)], ignore_index=True)
     tabela["provado"] = tabela["gap"] == 0
     return tabela.sort_values(["n", "instancia", "modelo"]).reset_index(drop=True)
 

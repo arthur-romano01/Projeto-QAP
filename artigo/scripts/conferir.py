@@ -43,7 +43,7 @@ def conferir_readme(resumo):
 def conferir_gurobi(exatos, execucoes):
     problemas = []
     melhores = execucoes.groupby("instancia")["custo"].min()
-    for l in exatos.query("fonte == 'resumo'").itertuples():
+    for l in exatos.itertuples():
         desvio = 100 * (l.solucao - l.otimo) / l.otimo
         gap = 100 * (l.solucao - l.limitante) / l.solucao
         if round(desvio, 2) != l.desvio:
@@ -111,7 +111,7 @@ def relatorio(execucoes, resumo, exatos):
     saida.append(f"README (metaheurísticas) x execucoes.csv: {total} células, {len(problemas)} divergências")
     saida += problemas
     problemas = conferir_gurobi(exatos, execucoes)
-    saida.append(f"gurobi/resumo.md (desvio, gap, melhor metaheurística): {len(problemas)} divergências")
+    saida.append(f"gurobi-600/resumo.md (desvio, gap, melhor metaheurística): {len(problemas)} divergências")
     saida += problemas
     problemas, registros = conferir_resultados_individuais()
     saida.append(f"resultados_*.md (custo recalculado da alocação): {len(registros)} soluções, {len(problemas)} divergências")

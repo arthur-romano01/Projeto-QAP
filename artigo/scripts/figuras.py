@@ -135,9 +135,8 @@ def tempos(exatos, resumo):
             linestyle={"grasp": "-", "sa": "--", "tabu": ":"}[algoritmo],
             label=f"{ROTULOS[algoritmo]} (média de 30)",
         )
-    exatos_medidos = exatos.query("fonte == 'resumo'")
     for modelo, desloc in [("milp", -0.35), ("miqp", 0.35)]:
-        parte = exatos_medidos.query("modelo == @modelo")
+        parte = exatos.query("modelo == @modelo")
         for provado, face in [(True, "0.25"), (False, "white")]:
             sub = parte[parte["provado"] == provado]
             eixo.scatter(
@@ -150,8 +149,8 @@ def tempos(exatos, resumo):
                 linewidths=0.8,
                 zorder=3,
             )
-    eixo.axhline(300, color="0.5", linewidth=0.6, linestyle=(0, (4, 2)))
-    eixo.text(42.6, 300, "limite\n300 s", va="center", ha="left", fontsize=7, color="0.3")
+    eixo.axhline(600, color="0.5", linewidth=0.6, linestyle=(0, (4, 2)))
+    eixo.text(42.6, 600, "limite\n600 s", va="center", ha="left", fontsize=7, color="0.3")
     eixo.set_yscale("log")
     eixo.set_ylim(2e-3, 1e3)
     eixo.set_xlim(10.5, 46.5)
