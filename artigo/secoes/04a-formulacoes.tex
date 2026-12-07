@@ -17,7 +17,7 @@ A função objetivo~\eqref{eq:kb-obj} minimiza o custo total das interações en
 
 \subsubsection{Linearização de Kaufman-Broeckx}\label{sec:kaufman-broeckx}
 
-Para evitar o produto de variáveis binárias no objetivo, pode-se reescrever~\eqref{eq:kb-obj} como um modelo linear. A linearização de \citet{lawler:63} substitui cada produto $x_{ij}x_{kl}$ por uma variável própria e chega a $O(n^4)$ variáveis. A de \citet{kaufman:78} é mais compacta: para cada par $(i,j)$, introduz uma variável contínua $w_{ij} \geq 0$ que representa o custo das interações da instalação $i$ quando ela ocupa o local $j$. Com a constante
+Para tirar do objetivo o produto de variáveis binárias, reescreve-se~\eqref{eq:kb-obj} como um modelo linear. A linearização de \citet{lawler:63} substitui cada produto $x_{ij}x_{kl}$ por uma variável própria e chega a $O(n^4)$ variáveis. A de \citet{kaufman:78} é mais compacta: para cada par $(i,j)$, introduz uma variável contínua $w_{ij} \geq 0$ que representa o custo das interações da instalação $i$ quando ela ocupa o local $j$. Com a constante
 \begin{equation}
 M_{ij} = \sum_{k \in N} \sum_{l \in N} f_{ik}\, d_{jl}, \qquad \forall\, i,j \in N,
 \label{eq:big-m}
@@ -30,6 +30,6 @@ o modelo de programação linear inteira mista (MILP) é
 & w_{ij} \geq 0, && \forall\, i,j \in N. \label{eq:kbx-w}
 \end{align}
 
-A validade do modelo decorre de as matrizes $F$ e $D$ serem não negativas. Se $x_{ij}=0$, o somatório em~\eqref{eq:kbx-acopl} não excede $M_{ij}$, o lado direito é não positivo e a restrição fica dominada por~\eqref{eq:kbx-w}. Se $x_{ij}=1$, a restrição força $w_{ij} \geq \sum_{k}\sum_{l} f_{ik}d_{jl}x_{kl}$, o custo total de interação da instalação $i$ no local $j$ com todas as demais alocações. Como $w_{ij}$ é minimizada, na solução ótima vale $w_{ij} = x_{ij}\sum_{k}\sum_{l} f_{ik}d_{jl}x_{kl}$, e~\eqref{eq:kbx-obj} coincide com~\eqref{eq:kb-obj}. Ao problema de atribuição base, o modelo acrescenta apenas $n^2$ variáveis contínuas e $n^2$ restrições lineares.
+O modelo é válido porque $F$ e $D$ são não negativas. Se $x_{ij}=0$, o somatório em~\eqref{eq:kbx-acopl} não excede $M_{ij}$, o lado direito é não positivo e a restrição fica dominada por~\eqref{eq:kbx-w}. Se $x_{ij}=1$, a restrição força $w_{ij} \geq \sum_{k}\sum_{l} f_{ik}d_{jl}x_{kl}$, o custo total de interação da instalação $i$ no local $j$ com todas as demais alocações. Como $w_{ij}$ é minimizada, na solução ótima vale $w_{ij} = x_{ij}\sum_{k}\sum_{l} f_{ik}d_{jl}x_{kl}$, e~\eqref{eq:kbx-obj} coincide com~\eqref{eq:kb-obj}. O modelo acrescenta ao problema de atribuição apenas $n^2$ variáveis contínuas e $n^2$ restrições lineares.
 
 A compacidade tem um custo conhecido: a relaxação linear de~\eqref{eq:kbx-obj}--\eqref{eq:kbx-w} é fraca. Fazendo $x_{ij}=1/n$ para todo par, as restrições~\eqref{eq:atrib-inst} e~\eqref{eq:atrib-local} são satisfeitas e o lado direito de~\eqref{eq:kbx-acopl} vale $M_{ij}/n - M_{ij}(1-1/n) = M_{ij}(2-n)/n \leq 0$ para $n \geq 2$. Logo, $w=0$ é viável na relaxação, cujo limitante inferior é zero; todo limitante positivo precisa vir da ramificação e dos planos de corte do resolvedor.
