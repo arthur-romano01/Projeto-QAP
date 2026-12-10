@@ -1,0 +1,114 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{sbpo-template}
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[square]{natbib}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\includegraphics[scale=0.32]{sbpo2025-header-logo.png}}
+\renewcommand{\headruleskip}{-1mm}
+\setlength\headheight{86pt}
+\addtolength{\textheight}{-86pt}
+\setlength{\headsep}{5mm}
+\setlength{\footskip}{4.08003pt}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\newcommand{\pendente}[1]{\textbf{[PENDENTE: #1]}}
+
+\begin{document}
+
+\title{MÉTODOS EXATOS E METAHEURÍSTICAS PARA O PROBLEMA DE ATRIBUIÇÃO QUADRÁTICA: UMA COMPARAÇÃO EM INSTÂNCIAS DA QAPLIB}
+
+\maketitle
+\thispagestyle{fancy}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\author{
+\name{Arthur Romano da Luz}
+\institute{Universidade Federal de São Paulo (UNIFESP)}
+\iaddress{Avenida Cesare Mansueto Giulio Lattes, 1201 -- Eugênio de Mello, São José dos Campos/SP}
+\email{arthur.romano01@unifesp.br}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\author{
+\name{Vitor Souza de Oliveira}
+\institute{Universidade Federal de São Paulo (UNIFESP)}
+\iaddress{Avenida Cesare Mansueto Giulio Lattes, 1201 -- Eugênio de Mello, São José dos Campos/SP}
+\email{v.oliveira08@unifesp.br}
+}
+\end{minipage}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\author{
+\name{Eduardo Paulo Goes}
+\institute{Universidade Federal de São Paulo (UNIFESP)}
+\iaddress{Avenida Cesare Mansueto Giulio Lattes, 1201 -- Eugênio de Mello, São José dos Campos/SP}
+\email{e.goes@unifesp.br}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\author{
+\name{Paulo Felipe Crot Ramos}
+\institute{Universidade Federal de São Paulo (UNIFESP)}
+\iaddress{Avenida Cesare Mansueto Giulio Lattes, 1201 -- Eugênio de Mello, São José dos Campos/SP}
+\email{paulo.crot14@unifesp.br}
+}
+\end{minipage}
+
+\vspace{8mm}
+\begin{resumo}
+Neste trabalho, são comparados métodos exatos e metaheurísticas para o Problema de Atribuição Quadrática (QAP) em dez instâncias da QAPLIB, com $n$ entre 12 e 42. Do lado exato, as formulações de Koopmans-Beckmann (quadrática) e de Kaufman-Broeckx (linearizada) foram resolvidas com o Gurobi; do lado heurístico, foram implementados GRASP e \textit{Simulated Annealing}, com o mesmo orçamento de avaliações. Com limite de 600\,s, o Gurobi provou o ótimo em apenas três instâncias, todas com $n \leq 19$, e nas outras sete o gap ficou acima de 20\%. Já a melhor metaheurística, em média, chegou mais perto do ótimo do que o Gurobi em seis dessas sete, levando no máximo 12\,s. Por fim, o GRASP foi melhor com $n \leq 26$, e o \textit{Simulated Annealing}, com $n \geq 30$.
+\end{resumo}
+
+\bigskip
+\begin{palchaves}
+Problema de Atribuição Quadrática. Programação Inteira Mista. Metaheurísticas.
+
+\bigskip
+\noindent{Tópicos: Otimização Combinatória. Metaheurísticas. Programação Matemática.}
+\end{palchaves}
+
+\vspace{8mm}
+
+\begin{abstract}
+In this work, we compare exact methods and metaheuristics for the Quadratic Assignment Problem (QAP) on ten QAPLIB instances, with $n$ from 12 to 42. On the exact side, the Koopmans-Beckmann and Kaufman-Broeckx formulations were solved with Gurobi; on the heuristic side, we ran GRASP and Simulated Annealing (SA) with the same evaluation budget. Within 600\,s, Gurobi proved optimality on only three instances, all with $n \leq 19$, and on the other seven the gap stayed above 20\%. The best metaheuristic, however, came closer to the optimum than Gurobi on average in six of them, in at most 12\,s. Finally, GRASP was best for $n \leq 26$ and SA for $n \geq 30$.
+\end{abstract}
+
+\bigskip
+\begin{keywords}
+Quadratic Assignment Problem. Mixed Integer Programming. Metaheuristics.
+
+\bigskip
+\noindent{Paper topics: Combinatorial Optimization. Metaheuristics. Mathematical Programming.}
+\end{keywords}
+
+\newpage
+\input{secoes/01-introducao}
+\input{secoes/02-revisao}
+\input{secoes/03-dados}
+\input{secoes/04a-formulacoes}
+\input{secoes/04b-metaheuristicas}
+\input{secoes/05-resultados-exato}
+\input{secoes/06-resultados-metaheuristicas}
+\input{secoes/07-conclusao}
+
+\bibliographystyle{sbpo}
+\bibliography{refs}
+
+\end{document}

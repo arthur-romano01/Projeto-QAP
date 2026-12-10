@@ -1,0 +1,16 @@
+\section{Resultados do método exato}\label{sec:res-exato}
+
+Todos os experimentos rodaram no mesmo computador, com processador Intel Core i5-12400F (6 núcleos, 12 \textit{threads}), 32\,GB de memória e Manjaro Linux (\textit{kernel} 7.2.9), com Python 3.14.7, NumPy 2.5.5, Numba 0.68.1 e Gurobi 14.0.0 (licença acadêmica). No Gurobi, só o limite de tempo e, no MIQP, o parâmetro \texttt{NonConvex} foram alterados; os demais ficaram no padrão. O limite de tempo foi de 600\,s por modelo em todas as instâncias. Os modelos rodaram um por vez, e o Gurobi usou os 12 processadores lógicos. Além disso, o computador seguiu em uso durante as execuções. A Tabela~\ref{tab:exatos} traz os resultados, e a Figura~\ref{fig:gap} resume o gap final de cada modelo.
+
+\IfFileExists{tabelas/exatos.tex}{\input{tabelas/exatos}}{}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figuras/gap_gurobi.pdf}
+\caption{Gap de otimalidade do Gurobi ao fim do limite de tempo, por instância e formulação.}
+\label{fig:gap}
+\end{figure}
+
+O Gurobi provou o ótimo em apenas três instâncias: \texttt{nug12} e \texttt{chr15a}, com as duas formulações, e \texttt{els19}, só com a quadrática. Em \texttt{els19}, o MIQP provou o ótimo em 4,9\,s; o MILP encontrou a mesma solução, mas chegou ao limite com gap de 11,10\%. Em \texttt{nug12}, o MIQP levou 15,4\,s, e o MILP, 91,0\,s; em \texttt{chr15a}, 9,3\,s e 11,6\,s. Já nas outras sete instâncias, com $n$ entre 18 e 42, nenhum modelo provou o ótimo. O gap final ficou entre 65,17\% e 100\%, exceto em \texttt{bur26a}, com 20,64\% (MIQP) e 42,76\% (MILP). Nesse grupo, a melhor solução do Gurobi teve desvio $\delta$ entre 0\% em \texttt{had18}, onde o MIQP encontrou o ótimo sem prová-lo, e 4,20\% em \texttt{sko42}.
+
+Esse gap alto se deve sobretudo ao limitante inferior. Em \texttt{nug30}, a melhor solução está a 1,70\% do ótimo, mas os limitantes são 177 (MILP) e 1\,010 (MIQP), para um ótimo de 6\,124. Em \texttt{sko42}, os limitantes são 0 (MILP) e 2 (MIQP). Para o MILP, isso é coerente com a relaxação linear de Kaufman-Broeckx, cujo limitante é zero (Seção~\ref{sec:kaufman-broeckx}): todo limitante positivo precisa ser construído pela ramificação e pelos cortes do resolvedor, e em 600\,s esse avanço é pequeno. Nas oito instâncias em que ao menos um modelo não provou o ótimo, a formulação quadrática terminou com limitante maior em sete, e a linear só em \texttt{rou20}. Quanto às soluções, nenhuma formulação domina: a linear encontrou a melhor em quatro instâncias, a quadrática em três, e houve empate nas outras três. Em resumo, nas sete instâncias sem prova, as duas formulações encontram soluções que não conseguem certificar.

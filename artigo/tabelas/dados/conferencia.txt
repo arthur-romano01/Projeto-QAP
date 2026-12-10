@@ -1,0 +1,40 @@
+benchmark/resumo.md x execucoes.csv: 20 linhas, 0 divergências
+README (metaheurísticas) x execucoes.csv: 20 células, 0 divergências
+gurobi-600/resumo.md (desvio, gap): 0 divergências
+resultados_*.md (custo recalculado da alocação): 20 soluções, 0 divergências
+comparativo_geral.md x resultados_*.md: 0 divergências
+avaliações não usadas do orçamento (orcamento - avaliacoes), por algoritmo:
+        min  max
+modelo          
+grasp     0    0
+sa       30  260
+
+Spearman entre dominância e δ médio (N=10):
+grasp: rho=0.709 p=0.0217
+sa: rho=0.600 p=0.0667
+
+Wilcoxon pareado exato grasp x sa (N=10): W=21.0 p=0.5566; vitórias 6 x 4
+
+comparações por instância com p < 0,05: 9 de 10
+  instancia   n      a   b       p     a12  mediana_a  mediana_b
+0     nug12  12  grasp  sa  0.0000  0.8539     0.0000     1.3841
+1    chr15a  15  grasp  sa  0.0001  0.7872     5.8104    16.0772
+2     had18  18  grasp  sa  0.0000  0.7728     0.0000     0.0373
+3     els19  19  grasp  sa  0.0059  0.6878     4.2090     4.2090
+4     rou20  20  grasp  sa  0.0060  0.7072     0.9586     1.6887
+5    bur26a  26  grasp  sa  0.3254  0.5744     0.1124     0.1114
+6    kra30a  30  grasp  sa  0.0370  0.3428     2.9471     2.1147
+7     nug30  30  grasp  sa  0.0022  0.2694     1.2410     0.6695
+8    ste36a  36  grasp  sa  0.0000  0.1450     3.9156     1.3332
+9     sko42  42  grasp  sa  0.0000  0.0356     1.3218     0.5439
+  instancia melhor  significativo
+0    bur26a  grasp          False
+1    chr15a  grasp           True
+2     els19  grasp           True
+3     had18  grasp           True
+4    kra30a     sa           True
+5     nug12  grasp           True
+6     nug30     sa           True
+7     rou20  grasp           True
+8     sko42     sa           True
+9    ste36a     sa           True

@@ -1,0 +1,18 @@
+\section{Dados}\label{sec:dados}
+
+As instâncias foram retiradas da QAPLIB \citep{burkard:97,qaplib:web}, biblioteca de referência para o QAP que reúne instâncias da literatura e o melhor valor conhecido de cada uma. Cada arquivo traz a dimensão $n$ seguida de duas matrizes $n \times n$ de inteiros não negativos: a matriz de fluxos $F=(f_{ik})$, cujo elemento mede a interação entre as instalações $i$ e $k$, como volume de material transportado ou número de conexões, e a matriz de distâncias $D=(d_{jl})$, cujo elemento mede o custo de separação entre os locais $j$ e $l$.
+
+A ordem das duas matrizes no arquivo varia entre as famílias da QAPLIB: em \texttt{nug12} a primeira matriz é a de distâncias, enquanto em \texttt{chr15a} é a de fluxos. Na implementação, a primeira matriz é sempre lida como $D$ e a segunda como $F$. Essa convenção não altera o valor ótimo, pois trocar os papéis das matrizes em~\eqref{eq:qap-perm} equivale a substituir $\pi$ por sua inversa $\sigma=\pi^{-1}$:
+\begin{equation*}
+\sum_{i \in N} \sum_{k \in N} d_{ik}\, f_{\sigma(i)\sigma(k)} = \sum_{i \in N} \sum_{k \in N} f_{ik}\, d_{\pi(i)\pi(k)}.
+\end{equation*}
+
+Para este estudo, foram selecionadas dez instâncias de nove famílias, com $n$ entre 12 e 42, todas com valor ótimo conhecido. Em nove delas, o ótimo consta da QAPLIB; em \texttt{sko42}, o valor 15\,812 constava como melhor solução conhecida e teve a otimalidade provada por \citet{fujii:21}. Em \texttt{nug12} e \texttt{nug30} \citep{nugent:68}, \texttt{sko42} \citep{skorinkapov:90} e \texttt{ste36a} \citep{steinberg:61}, as distâncias são retilíneas entre os pontos de uma grade retangular, de dimensões $3\times4$, $5\times6$, $6\times7$ e $4\times9$, respectivamente; nas três primeiras os fluxos são artificiais, e em \texttt{ste36a} vêm da ligação de componentes em um painel eletrônico. Em \texttt{had18} \citep{hadley:92}, as duas matrizes são simétricas, com entradas entre 0 e 10, e em \texttt{rou20} \citep{roucairol:87} as entradas são geradas aleatoriamente, sem estrutura. A matriz de fluxos de \texttt{chr15a} \citep{christofides:89} é a de adjacência de uma árvore ponderada, de modo que a maior parte dos fluxos é nula. As três instâncias restantes vêm de aplicações reais: \texttt{els19} \citep{elshafei:77} e \texttt{kra30a} \citep{krarup:78} tratam do leiaute de hospitais, e \texttt{bur26a} \citep{burkard:77}, do projeto de teclados, com fluxos dados pela frequência de pares de letras e distâncias pelo tempo de digitação entre teclas. Ela é, ainda, a única das dez instâncias com matrizes assimétricas e diagonal não nula, o que acrescenta à função objetivo os termos lineares $f_{ii}\,d_{\pi(i)\pi(i)}$.
+
+Como todas as instâncias têm valor ótimo $z^*$ conhecido, a qualidade de uma solução de custo $z$ é medida pelo desvio relativo
+\begin{equation}
+\delta = 100\,\frac{z - z^*}{z^*} \quad (\%).
+\label{eq:desvio}
+\end{equation}
+
+\IfFileExists{tabelas/instancias.tex}{\input{tabelas/instancias}}{\pendente{tabela de instâncias em tabelas/instancias.tex}}

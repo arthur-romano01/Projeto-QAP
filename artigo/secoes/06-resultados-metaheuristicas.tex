@@ -1,0 +1,37 @@
+\section{Resultados das metaheurísticas e comparação}\label{sec:res-meta}
+
+A Tabela~\ref{tab:meta} resume as 30 execuções de cada metaheurística, e a Figura~\ref{fig:boxplot} mostra a distribuição dos desvios. As execuções rodaram em 8 processos paralelos, e os tempos incluem essa concorrência.
+
+\IfFileExists{tabelas/metaheuristicas.tex}{\input{tabelas/metaheuristicas}}{}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figuras/boxplot_desvios.pdf}
+\caption{Distribuição do desvio $\delta$ nas 30 execuções de cada metaheurística, por instância.}
+\label{fig:boxplot}
+\end{figure}
+
+Considerando as 60 execuções de cada instância, alguma metaheurística atingiu o ótimo em sete das dez; as exceções são \texttt{nug30}, \texttt{rou20} e \texttt{ste36a}, com melhor desvio de 0,07\%, 0,08\% e 0,23\%. As instâncias mais difíceis para os dois métodos foram \texttt{chr15a} e \texttt{els19}, com desvio médio entre 3,50\% e 16,18\%. Nelas, o SA foi o mais instável, e em \texttt{chr15a} o desvio padrão de $\delta$ chegou a 10,44.
+
+A comparação entre GRASP e SA depende do tamanho da instância. Nas seis instâncias com $n \leq 26$, o GRASP obteve menor desvio médio que o SA em todas, com dispersão entre sementes menor ou igual. Em \texttt{nug12} e \texttt{had18}, o GRASP atingiu o ótimo em 29 das 30 execuções, contra 8 e 13 do SA. A causa provável disso é a construção gulosa aleatorizada, que já começa a busca local em regiões promissoras. A partir de $n = 30$, no entanto, ocorre o inverso: o SA supera o GRASP nas quatro instâncias maiores, sobretudo em \texttt{ste36a} (1,83\% contra 3,91\%) e \texttt{sko42} (0,56\% contra 1,32\%, com o ótimo atingido em uma execução). Provavelmente, sob orçamento fixo, cada descida completa da busca local do GRASP consome uma fração maior do orçamento nas instâncias grandes, o que reduz o número de reinícios, enquanto o SA aceita pioras controladas pela temperatura e escapa de ótimos locais mais profundos.
+
+Como $\delta$ é limitado em zero, assimétrico e tem muitos empates, usaram-se testes não paramétricos. Em cada instância, GRASP e SA foram comparados pelo teste de Mann-Whitney bilateral. A diferença é significativa ao nível de 5\% em nove das dez instâncias; a exceção é \texttt{bur26a}. No conjunto das instâncias, o teste de Wilcoxon pareado sobre o $\delta$ médio não rejeita a igualdade dos dois algoritmos ($W=21$, $p=0{,}56$); o GRASP teve menor $\delta$ médio em seis instâncias, e o SA, em quatro. Com dez instâncias, porém, o poder desse teste é baixo, e os dados sustentam apenas que o vencedor depende da instância.
+
+Os tempos médios ficaram abaixo de 1\,s no GRASP e de 10\,s no SA, que levou de 1,5 a 10,4 vezes o tempo do GRASP por causa da implementação (Seção~\ref{sec:metaheuristicas}). Assim, a comparação acima vale para orçamento de avaliações; com orçamento de tempo, o GRASP faria mais avaliações que o SA, e a ordem entre os métodos poderia mudar.
+
+\subsection{Comparação entre o método exato e as metaheurísticas}\label{sec:comparacao}
+
+\IfFileExists{tabelas/sintese.tex}{\input{tabelas/sintese}}{}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figuras/tempos.pdf}
+\caption{Tempo de relógio em função de $n$, em escala logarítmica. Metaheurísticas: média de 30 execuções. Gurobi: um ponto por formulação; a linha tracejada marca o limite de 600\,s.}
+\label{fig:tempos}
+\end{figure}
+
+A Tabela~\ref{tab:sintese} e a Figura~\ref{fig:tempos} comparam o Gurobi e as metaheurísticas. Nas sete instâncias em que o Gurobi não provou o ótimo, a melhor metaheurística, na média das 30 execuções, ficou mais perto do ótimo que a melhor solução do Gurobi em seis. Só o GRASP já foi melhor em cinco: em \texttt{sko42}, por exemplo, teve 1,32\% contra 4,20\%, e em \texttt{rou20}, 1,00\% contra 3,47\%. Em \texttt{ste36a}, o MIQP chegou a 3,07\%, abaixo do GRASP (3,91\%), mas acima do SA (1,83\%). Em \texttt{had18}, o MIQP encontrou o ótimo, que o GRASP atingiu em 29 das 30 execuções. O GRASP levou em média no máximo 0,918\,s, contra os 600\,s do Gurobi, e a diferença de implementação do SA não altera a comparação, pois todas as execuções das metaheurísticas terminaram em até 12\,s.
+
+Por outro lado, nas três instâncias resolvidas, a situação se inverte em parte, pois o Gurobi provou o ótimo e as metaheurísticas nem sempre o atingiram. Em \texttt{chr15a} e \texttt{els19}, o desvio médio foi de ao menos 3,50\%, enquanto o MIQP resolveu as duas em menos de 10\,s. Em \texttt{nug12}, o GRASP quase sempre atingiu o ótimo, mas só o Gurobi o certifica.
+
+Por fim, além da solução, o Gurobi fornece um limitante, que nas instâncias maiores é fraco demais para atestar a qualidade da solução. As metaheurísticas, por sua vez, obtêm soluções melhores em menos tempo, mas não garantem sua qualidade, que só pôde ser medida porque o ótimo de cada instância já era conhecido \citep{burkard:97,fujii:21}.

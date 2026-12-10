@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Comparação entre o método exato e as metaheurísticas. Para o Gurobi, a formulação com a melhor solução (desempate pelo menor tempo); para as metaheurísticas, médias de 30 execuções.}
+\label{tab:sintese}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrlrrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Exato (Gurobi)} & \multicolumn{2}{c}{$\delta$ médio (\%)} & \multicolumn{2}{c}{Tempo médio (s)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Instância & $n$ & Modelo & $\delta$ (\%) & Gap (\%) & Tempo (s) & GRASP & SA & GRASP & SA \\
+\midrule
+\texttt{nug12} & 12 & MIQP & 0,00 & 0,00 & 15,4 & \textbf{0,05} & 1,23 & 0,443 & 0,642 \\
+\texttt{chr15a} & 15 & MIQP & 0,00 & 0,00 & 9,3 & \textbf{6,53} & 16,18 & 0,495 & 0,913 \\
+\texttt{had18} & 18 & MIQP & 0,00 & 68,46 & 600,0 & \textbf{0,00} & 0,12 & 0,317 & 1,290 \\
+\texttt{els19} & 19 & MIQP & 0,00 & 0,00 & 4,9 & \textbf{3,50} & 8,69 & 0,256 & 1,555 \\
+\texttt{rou20} & 20 & MILP & 3,47 & 89,71 & 600,0 & \textbf{1,00} & 1,63 & 0,677 & 2,018 \\
+\texttt{bur26a} & 26 & MIQP & 0,21 & 20,64 & 600,0 & \textbf{0,10} & 0,12 & 0,497 & 3,224 \\
+\texttt{kra30a} & 30 & MILP & 4,11 & 90,17 & 600,0 & 2,78 & \textbf{2,37} & 0,612 & 4,610 \\
+\texttt{nug30} & 30 & MILP & 1,70 & 97,16 & 600,0 & 1,21 & \textbf{0,80} & 0,491 & 5,107 \\
+\texttt{ste36a} & 36 & MIQP & 3,07 & 65,17 & 600,0 & 3,91 & \textbf{1,83} & 0,727 & 6,628 \\
+\texttt{sko42} & 42 & MILP & 4,20 & 100,00 & 600,0 & 1,32 & \textbf{0,56} & 0,918 & 9,294 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize Gap: gap de otimalidade do Gurobi ao fim do limite de tempo (0 indica ótimo provado). Em negrito, o menor $\delta$ médio entre as metaheurísticas.}
+\end{table}

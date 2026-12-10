@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Comparação entre GRASP e SA por instância: mediana de $\delta$ nas 30 execuções, valor $p$ do teste de Mann--Whitney bilateral e efeito $\hat{A}_{12}$ de Vargha--Delaney.}
+\label{tab:testes}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Mediana de $\delta$ (\%)} & & \\
+\cmidrule(lr){2-3}
+Instância & GRASP & SA & $p$ & $\hat{A}_{12}$ \\
+\midrule
+\texttt{nug12} & 0,00 & 1,38 & \textbf{$<$0,001} & 0,85 \\
+\texttt{chr15a} & 5,81 & 16,08 & \textbf{$<$0,001} & 0,79 \\
+\texttt{had18} & 0,00 & 0,04 & \textbf{$<$0,001} & 0,77 \\
+\texttt{els19} & 4,21 & 4,21 & \textbf{0,006} & 0,69 \\
+\texttt{rou20} & 0,96 & 1,69 & \textbf{0,006} & 0,71 \\
+\texttt{bur26a} & 0,11 & 0,11 & 0,325 & 0,57 \\
+\texttt{kra30a} & 2,95 & 2,11 & \textbf{0,037} & 0,34 \\
+\texttt{nug30} & 1,24 & 0,67 & \textbf{0,002} & 0,27 \\
+\texttt{ste36a} & 3,92 & 1,33 & \textbf{$<$0,001} & 0,14 \\
+\texttt{sko42} & 1,32 & 0,54 & \textbf{$<$0,001} & 0,04 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize $\hat{A}_{12}$ estima a probabilidade de o GRASP obter $\delta$ menor que o SA; valores acima de 0,5 favorecem o GRASP. Em negrito, $p<0{,}05$. Wilcoxon pareado exato sobre o $\delta$ médio por instância ($N=10$): $W=21$, $p=0{,}56$; GRASP com menor $\delta$ médio em 6 instâncias e SA em 4.}
+\end{table}
