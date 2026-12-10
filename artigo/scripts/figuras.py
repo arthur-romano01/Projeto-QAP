@@ -10,9 +10,10 @@ from matplotlib.patches import Patch
 from dados import ALGORITMOS, FIGURAS, ROTULOS, ROTULOS_MODELO
 
 LARGURA = 5.9
-CINZAS = {"grasp": "0.95", "sa": "0.70", "tabu": "0.40"}
-HACHURAS = {"grasp": "", "sa": "////", "tabu": ""}
-MARCADORES_META = {"grasp": "o", "sa": "s", "tabu": "^"}
+CINZAS = {"grasp": "0.95", "sa": "0.70"}
+HACHURAS = {"grasp": "", "sa": "////"}
+MARCADORES_META = {"grasp": "o", "sa": "s"}
+LINHAS_META = {"grasp": "-", "sa": "--"}
 MARCADORES_EXATO = {"milp": "D", "miqp": "v"}
 TINTA = "0.15"
 GRADE = "0.85"
@@ -73,16 +74,16 @@ def boxplot_desvios(execucoes, ordem):
         for caixa, algoritmo in zip(caixas["boxes"], ALGORITMOS):
             caixa.set_facecolor(CINZAS[algoritmo])
             caixa.set_hatch(HACHURAS[algoritmo])
-        eixo.scatter(range(1, 4), [d.mean() for d in dados], marker="x", s=9, color=TINTA, linewidths=0.7, zorder=3)
+        eixo.scatter(range(1, len(dados) + 1), [d.mean() for d in dados], marker="x", s=9, color=TINTA, linewidths=0.7, zorder=3)
         eixo.set_title(f"{instancia} ($n={n}$)", pad=3)
-        eixo.set_xticks(range(1, 4), [ROTULOS[a] for a in ALGORITMOS])
+        eixo.set_xticks(range(1, len(dados) + 1), [ROTULOS[a] for a in ALGORITMOS])
         eixo.set_ylim(bottom=min(0, eixo.get_ylim()[0]))
         virgula(eixo)
     for eixo in eixos[:, 0]:
         eixo.set_ylabel(r"$\delta$ (%)")
     legenda = [Patch(facecolor=CINZAS[a], edgecolor="0.2", hatch=HACHURAS[a], linewidth=0.6, label=ROTULOS[a]) for a in ALGORITMOS]
     legenda.append(Line2D([], [], marker="x", linestyle="none", color=TINTA, markersize=4, label="média"))
-    figura.legend(handles=legenda, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.03))
+    figura.legend(handles=legenda, loc="lower center", ncol=len(legenda), frameon=False, bbox_to_anchor=(0.5, -0.03))
     figura.tight_layout(h_pad=0.9, w_pad=0.5, rect=(0, 0.04, 1, 1))
     figura.savefig(FIGURAS / "boxplot_desvios.pdf")
     plt.close(figura)
@@ -132,7 +133,7 @@ def tempos(exatos, resumo):
             markerfacecolor=CINZAS[algoritmo],
             markeredgewidth=0.7,
             linewidth=0.8,
-            linestyle={"grasp": "-", "sa": "--", "tabu": ":"}[algoritmo],
+            linestyle=LINHAS_META[algoritmo],
             label=f"{ROTULOS[algoritmo]} (média de 30)",
         )
     for modelo, desloc in [("milp", -0.35), ("miqp", 0.35)]:

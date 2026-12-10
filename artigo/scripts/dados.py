@@ -11,8 +11,8 @@ ARTIGO = RAIZ / "artigo"
 TABELAS = ARTIGO / "tabelas"
 FIGURAS = ARTIGO / "figuras"
 
-ALGORITMOS = ["grasp", "sa", "tabu"]
-ROTULOS = {"grasp": "GRASP", "sa": "SA", "tabu": "BT"}
+ALGORITMOS = ["grasp", "sa"]
+ROTULOS = {"grasp": "GRASP", "sa": "SA"}
 MODELOS = {"Kaufman-Broeckx": "milp", "Quadrático": "miqp"}
 ROTULOS_MODELO = {"milp": "MILP", "miqp": "MIQP"}
 
@@ -43,6 +43,7 @@ def dominancia(matriz):
 
 def execucoes():
     tabela = pd.read_csv(RESULTADOS / "benchmark" / "execucoes.csv")
+    tabela = tabela[tabela["modelo"].isin(ALGORITMOS)].reset_index(drop=True)
     tabela["acertou"] = tabela["custo"] == tabela["otimo"]
     return tabela
 

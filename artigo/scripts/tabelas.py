@@ -1,7 +1,7 @@
 import pandas as pd
 
 from dados import ALGORITMOS, ROTULOS, ROTULOS_MODELO, TABELAS
-from estatistica import PARES
+from estatistica import PAR
 
 CITACOES = {
     "nug12": "nugent:68",
@@ -139,9 +139,8 @@ def tabela_metaheuristicas(resumo, vencedores):
         corpo,
         notas=[
             "Em negrito, o menor $\\delta$ médio da instância.",
-            "$^{\\ddagger}$Diferença significativa em relação aos outros dois algoritmos",
-            "(Mann--Whitney bilateral com correção de Holm sobre as 30 comparações, $\\alpha=0{,}05$).",
-            "BT: Busca Tabu.",
+            "$^{\\ddagger}$Diferença significativa em relação ao outro algoritmo",
+            "(Mann--Whitney bilateral, $\\alpha=0{,}05$).",
         ],
         fonte="\\footnotesize",
         espaco="3.5pt",
@@ -187,10 +186,10 @@ def tabela_sintese(exatos, resumo):
         "tab:sintese",
         "Comparação entre o método exato e as metaheurísticas. Para o Gurobi, a formulação com a melhor solução "
         "(desempate pelo menor tempo); para as metaheurísticas, médias de 30 execuções.",
-        "lrlrrrrrrrrr",
+        "lrlrrrrrrr",
         [
-            " & & \\multicolumn{4}{c}{Exato (Gurobi)} & \\multicolumn{3}{c}{$\\delta$ médio (\\%)} & \\multicolumn{3}{c}{Tempo médio (s)} \\\\",
-            "\\cmidrule(lr){3-6}\\cmidrule(lr){7-9}\\cmidrule(lr){10-12}",
+            " & & \\multicolumn{4}{c}{Exato (Gurobi)} & \\multicolumn{2}{c}{$\\delta$ médio (\\%)} & \\multicolumn{2}{c}{Tempo médio (s)} \\\\",
+            "\\cmidrule(lr){3-6}\\cmidrule(lr){7-8}\\cmidrule(lr){9-10}",
             f"Instância & $n$ & Modelo & $\\delta$ (\\%) & Gap (\\%) & Tempo (s) & {rotulos} & {rotulos} \\\\",
         ],
         corpo,
@@ -204,40 +203,29 @@ def tabela_sintese(exatos, resumo):
 
 
 def tabela_testes(testes, global_):
-    corpo = []
-    for instancia, grupo in testes.groupby("instancia", sort=False):
-        celulas = [instancia_tt(instancia)]
-        for a, b in PARES:
-            linha = grupo.query("a == @a and b == @b").iloc[0]
-            celulas += [negrito(valor_p(linha.p_holm), linha.p_holm < 0.05), decimal(linha.a12)]
-        corpo.append(" & ".join(celulas) + " \\\\")
-    cabecalho_pares = " & ".join(
-        f"\\multicolumn{{2}}{{c}}{{{ROTULOS[a]} $\\times$ {ROTULOS[b]}}}" for a, b in PARES
-    )
-    regras = "".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(PARES)))
-    pares = global_["pares"].set_index(["a", "b"])
-    resumo_pares = "; ".join(
-        f"{ROTULOS[a]}$\\times${ROTULOS[b]}: $p_{{\\text{{Holm}}}}={decimal_mat(pares.loc[(a, b), 'p_holm'], 2)}$"
-        for a, b in PARES
-    )
-    postos = ", ".join(f"{ROTULOS[a]} {decimal(global_['postos'][a], 2)}" for a in ALGORITMOS)
+    a, b = PAR
+    corpo = [
+        f"{instancia_tt(l.instancia)} & {decimal(l.mediana_a)} & {decimal(l.mediana_b)} & "
+        f"{negrito(valor_p(l.p), l.p < 0.05)} & {decimal(l.a12)} \\\\"
+        for l in testes.itertuples()
+    ]
     return ambiente(
         "tab:testes",
-        "Comparação par a par por instância: valor $p$ do teste de Mann--Whitney bilateral com correção de Holm "
-        "(30 comparações) e efeito $\\hat{A}_{12}$ de Vargha--Delaney sobre os desvios $\\delta$ das 30 execuções.",
-        "lrrrrrr",
+        f"Comparação entre {ROTULOS[a]} e {ROTULOS[b]} por instância: mediana de $\\delta$ nas 30 execuções, "
+        "valor $p$ do teste de Mann--Whitney bilateral e efeito $\\hat{A}_{12}$ de Vargha--Delaney.",
+        "lrrrr",
         [
-            f" & {cabecalho_pares} \\\\",
-            regras,
-            "Instância & $p$ & $\\hat{A}_{12}$ & $p$ & $\\hat{A}_{12}$ & $p$ & $\\hat{A}_{12}$ \\\\",
+            " & \\multicolumn{2}{c}{Mediana de $\\delta$ (\\%)} & & \\\\",
+            "\\cmidrule(lr){2-3}",
+            f"Instância & {ROTULOS[a]} & {ROTULOS[b]} & $p$ & $\\hat{{A}}_{{12}}$ \\\\",
         ],
         corpo,
         notas=[
-            "$\\hat{A}_{12}$ estima a probabilidade de o primeiro algoritmo do par obter $\\delta$ menor que o segundo;",
-            "valores acima de 0,5 favorecem o primeiro. Em negrito, $p<0{,}05$.",
-            f"Teste de Friedman sobre o $\\delta$ médio por instância ($N={global_['blocos']}$):",
-            f"$\\chi^2_F={decimal_mat(global_['chi2'], 2)}$, $p={decimal_mat(global_['p'], 2)}$;",
-            f"postos médios {postos}. Wilcoxon pareado com Holm: {resumo_pares}.",
+            f"$\\hat{{A}}_{{12}}$ estima a probabilidade de o {ROTULOS[a]} obter $\\delta$ menor que o {ROTULOS[b]};",
+            f"valores acima de 0,5 favorecem o {ROTULOS[a]}. Em negrito, $p<0{{,}}05$.",
+            f"Wilcoxon pareado exato sobre o $\\delta$ médio por instância ($N={global_['blocos']}$):",
+            f"$W={decimal_mat(global_['estatistica'], 0)}$, $p={decimal_mat(global_['p'], 2)}$;",
+            f"{ROTULOS[a]} com menor $\\delta$ médio em {global_['vitorias_a']} instâncias e {ROTULOS[b]} em {global_['vitorias_b']}.",
         ],
     )
 
@@ -252,10 +240,6 @@ def gerar(instancias, exatos, resumo, testes, global_, vencedores):
     dados.mkdir(parents=True, exist_ok=True)
     resumo.to_csv(dados / "metaheuristicas.csv", index=False, float_format="%.6g")
     testes.to_csv(dados / "testes_por_instancia.csv", index=False, float_format="%.6g")
-    global_["pares"].to_csv(dados / "testes_globais.csv", index=False, float_format="%.6g")
     exatos.to_csv(dados / "exatos.csv", index=False)
     instancias.to_csv(dados / "instancias.csv", index=False, float_format="%.4g")
-    pd.DataFrame(
-        [{"chi2": global_["chi2"], "p": global_["p"], "iman_davenport": global_["iman_davenport"], "p_iman": global_["p_iman"],
-          **{f"posto_{a}": global_["postos"][a] for a in ALGORITMOS}}]
-    ).to_csv(dados / "friedman.csv", index=False, float_format="%.6g")
+    pd.DataFrame([global_]).to_csv(dados / "wilcoxon_global.csv", index=False, float_format="%.6g")

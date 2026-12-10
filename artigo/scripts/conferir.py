@@ -4,7 +4,7 @@ import numpy as np
 
 from dados import ALGORITMOS, RESULTADOS, ler_matrizes, tabela_readme_metaheuristicas
 
-ROTULO_RESUMO = {"GRASP": "grasp", "SA": "sa", "Tabu": "tabu"}
+ROTULO_RESUMO = {"GRASP": "grasp", "SA": "sa"}
 
 
 def resumo_benchmark_md():
@@ -12,7 +12,7 @@ def resumo_benchmark_md():
     linhas = {}
     for bloco in re.split(r"\n## ", texto)[1:]:
         instancia = re.match(r"`(\w+)`", bloco)[1]
-        for rotulo, *valores in re.findall(r"\| (GRASP|SA|Tabu) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| (\d+)/30 \| ([\d.]+) \|", bloco):
+        for rotulo, *valores in re.findall(r"\| (GRASP|SA) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| (\d+)/30 \| ([\d.]+) \|", bloco):
             linhas[(instancia, ROTULO_RESUMO[rotulo])] = [float(v) for v in valores]
     return linhas
 
@@ -40,9 +40,8 @@ def conferir_readme(resumo):
     return problemas, len(readme)
 
 
-def conferir_gurobi(exatos, execucoes):
+def conferir_gurobi(exatos):
     problemas = []
-    melhores = execucoes.groupby("instancia")["custo"].min()
     for l in exatos.itertuples():
         desvio = 100 * (l.solucao - l.otimo) / l.otimo
         gap = 100 * (l.solucao - l.limitante) / l.solucao
@@ -50,8 +49,6 @@ def conferir_gurobi(exatos, execucoes):
             problemas.append(f"gurobi {l.instancia}/{l.modelo} desvio: md={l.desvio} calculado={desvio:.4f}")
         if abs(gap - l.gap) > 0.011:
             problemas.append(f"gurobi {l.instancia}/{l.modelo} gap: md={l.gap} calculado={gap:.4f}")
-        if l.melhor_meta_md != melhores[l.instancia]:
-            problemas.append(f"gurobi {l.instancia} melhor metaheurística: md={l.melhor_meta_md} csv={melhores[l.instancia]}")
         if l.limitante > l.otimo or l.solucao < l.otimo:
             problemas.append(f"gurobi {l.instancia}/{l.modelo}: limitante ou solução incompatível com o ótimo")
     return problemas
@@ -110,8 +107,8 @@ def relatorio(execucoes, resumo, exatos):
     problemas, total = conferir_readme(resumo)
     saida.append(f"README (metaheurísticas) x execucoes.csv: {total} células, {len(problemas)} divergências")
     saida += problemas
-    problemas = conferir_gurobi(exatos, execucoes)
-    saida.append(f"gurobi-600/resumo.md (desvio, gap, melhor metaheurística): {len(problemas)} divergências")
+    problemas = conferir_gurobi(exatos)
+    saida.append(f"gurobi-600/resumo.md (desvio, gap): {len(problemas)} divergências")
     saida += problemas
     problemas, registros = conferir_resultados_individuais()
     saida.append(f"resultados_*.md (custo recalculado da alocação): {len(registros)} soluções, {len(problemas)} divergências")
