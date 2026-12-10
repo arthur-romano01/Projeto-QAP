@@ -2,6 +2,8 @@
 
 Números gerados por `artigo/scripts/gerar.py`; a conferência completa está em `artigo/tabelas/dados/conferencia.txt`.
 
+**Atualização (artigo sem a BT).** O artigo final compara só GRASP e SA; os achados abaixo que envolvem a BT (3, 4, 8, 9, 10 e o exploratório) ficam como registro e não valem para o artigo. Com os dois algoritmos: ótimo atingido em 7 das 10 instâncias em ao menos uma das 60 execuções (exceções `nug30` 0,07 %, `rou20` 0,08 %, `ste36a` 0,23 %); Wilcoxon pareado exato GRASP × SA sobre o δ médio, W = 21, p = 0,56 (GRASP melhor em 6, SA em 4); Mann–Whitney por instância significativo a 5 % em 9 das 10 (exceção `bur26a`); SA leva de 1,5 a 10,4 vezes o tempo do GRASP.
+
 ## O que bate
 
 - `results/benchmark/resumo.md` × `execucoes.csv`: as 30 linhas (média, DP, melhor, ótimos, tempo) batem.

@@ -129,6 +129,7 @@ Este trabalho compara, nas mesmas dez inst\^ancias da QAPLIB, as duas formula\c{
 
 Ajustes antes de usar no artigo:
 
+- O artigo final não usa a busca tabu: a revisão do artigo cita só GRASP e SA, e \citet{taillard:91} apenas pela avaliação de $\Delta$ em $O(n)$.
 - "Essa avaliação incremental é a base das três metaheurísticas": o README diz que as três usam o delta em $O(n)$ e só a Busca Tabu mantém a matriz de $\Delta$. Confira e ajuste a frase.
 - Espaço: com 36 entradas a bibliografia ocupa perto de 3 páginas. Se faltar espaço, corte primeiro `nugent:68`, `rangel:99`, `resende:16`, `loiola:04`, `connolly:90`, `glover:86` e `mihic:18`.
 - O parágrafo de posicionamento descreve o projeto pelo README; o lead ou o grupo confirmam o objetivo.
