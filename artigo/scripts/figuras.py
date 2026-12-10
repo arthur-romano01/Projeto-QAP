@@ -153,7 +153,7 @@ def tempos(exatos, resumo):
     eixo.axhline(600, color="0.5", linewidth=0.6, linestyle=(0, (4, 2)))
     eixo.text(42.6, 600, "limite\n600 s", va="center", ha="left", fontsize=7, color="0.3")
     eixo.set_yscale("log")
-    eixo.set_ylim(2e-3, 1e3)
+    eixo.set_ylim(1e-1, 1e3)
     eixo.set_xlim(10.5, 46.5)
     eixo.set_xticks([12, 15, 18, 20, 26, 30, 36, 42])
     eixo.set_xlabel("$n$")
