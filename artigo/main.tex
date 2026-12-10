@@ -58,7 +58,7 @@
 
 \vspace{8mm}
 \begin{resumo}
-Neste trabalho, são comparados métodos exatos e metaheurísticas para o Problema de Atribuição Quadrática (QAP) em dez instâncias da QAPLIB, com $n$ entre 12 e 42. Do lado exato, as formulações de Koopmans-Beckmann (quadrática) e de Kaufman-Broeckx (linearizada) foram resolvidas com o Gurobi; do lado heurístico, foram implementados GRASP, \textit{Simulated Annealing} e Busca Tabu, com o mesmo orçamento de avaliações. Com limite de 600\,s, o Gurobi provou o ótimo em apenas três instâncias, todas com $n \leq 19$, e nas outras sete o gap ficou acima de 20\%. Já a melhor metaheurística, em média, chegou mais perto do ótimo do que o Gurobi em seis dessas sete, levando no máximo 12\,s. Por fim, nenhuma metaheurística foi a melhor em todas as instâncias.
+Neste trabalho, são comparados métodos exatos e metaheurísticas para o Problema de Atribuição Quadrática (QAP) em dez instâncias da QAPLIB, com $n$ entre 12 e 42. Do lado exato, as formulações de Koopmans-Beckmann (quadrática) e de Kaufman-Broeckx (linearizada) foram resolvidas com o Gurobi; do lado heurístico, foram implementados GRASP e \textit{Simulated Annealing}, com o mesmo orçamento de avaliações. Com limite de 600\,s, o Gurobi provou o ótimo em apenas três instâncias, todas com $n \leq 19$, e nas outras sete o gap ficou acima de 20\%. Já a melhor metaheurística, em média, chegou mais perto do ótimo do que o Gurobi em seis dessas sete, levando no máximo 12\,s. Por fim, o GRASP foi melhor com $n \leq 26$, e o \textit{Simulated Annealing}, com $n \geq 30$.
 \end{resumo}
 
 \bigskip
@@ -72,7 +72,7 @@ Problema de Atribuição Quadrática. Programação Inteira Mista. Metaheurísti
 \vspace{8mm}
 
 \begin{abstract}
-In this work, we compare exact methods and metaheuristics for the Quadratic Assignment Problem (QAP) on ten QAPLIB instances, with $n$ from 12 to 42. On the exact side, the Koopmans-Beckmann and Kaufman-Broeckx formulations were solved with Gurobi; on the heuristic side, we ran GRASP, Simulated Annealing and Tabu Search with the same evaluation budget. Within 600\,s, Gurobi proved optimality on only three instances, all with $n \leq 19$, and on the other seven the gap stayed above 20\%. The best metaheuristic, however, came closer to the optimum than Gurobi on average in six of them, in at most 12\,s. Finally, no metaheuristic was best on all instances.
+In this work, we compare exact methods and metaheuristics for the Quadratic Assignment Problem (QAP) on ten QAPLIB instances, with $n$ from 12 to 42. On the exact side, the Koopmans-Beckmann and Kaufman-Broeckx formulations were solved with Gurobi; on the heuristic side, we ran GRASP and Simulated Annealing (SA) with the same evaluation budget. Within 600\,s, Gurobi proved optimality on only three instances, all with $n \leq 19$, and on the other seven the gap stayed above 20\%. The best metaheuristic, however, came closer to the optimum than Gurobi on average in six of them, in at most 12\,s. Finally, GRASP was best for $n \leq 26$ and SA for $n \geq 30$.
 \end{abstract}
 
 \bigskip
